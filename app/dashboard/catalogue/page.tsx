@@ -3,13 +3,34 @@ import { btnPrimary } from "@/lib/portal/button-styles";
 import { requirePrivilege } from "@/lib/portal/guard";
 import { listSimSkus } from "@/lib/portal/skus";
 
-export default async function CataloguePage() {
+export default async function CataloguePage({
+  searchParams,
+}: {
+  searchParams?: { from?: string; org?: string } | Promise<{ from?: string; org?: string }>;
+}) {
   await requirePrivilege("platform.catalogue");
+  const params = await Promise.resolve(searchParams ?? {});
+  const orgId = params.org?.trim() ?? "";
+  const fromContract = params.from === "contract";
+  const returnHref =
+    fromContract && orgId
+      ? `/dashboard/contracts/${encodeURIComponent(orgId)}`
+      : fromContract
+        ? "/dashboard/contracts"
+        : null;
+  const contractQuery = fromContract
+    ? `?from=contract${orgId ? `&org=${encodeURIComponent(orgId)}` : ""}`
+    : "";
   const skus = await listSimSkus();
 
   return (
     <div>
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      {returnHref ? (
+        <Link href={returnHref} className="text-sm text-quiet hover:text-accent">
+          ← {orgId ? "Organisation contract" : "Contract"}
+        </Link>
+      ) : null}
+      <div className={`${returnHref ? "mt-4 " : ""}flex flex-wrap items-start justify-between gap-4`}>
         <div className="min-w-0 max-w-2xl">
           <h1 className="text-3xl font-semibold">Catalogue</h1>
           <p className="mt-2 text-sm text-quiet">
@@ -17,7 +38,7 @@ export default async function CataloguePage() {
             here. Sell stock and Order SIMs only use active items.
           </p>
         </div>
-        <Link href="/dashboard/catalogue/new" className={btnPrimary}>
+        <Link href={`/dashboard/catalogue/new${contractQuery}`} className={btnPrimary}>
           Create SIM type
         </Link>
       </div>
@@ -29,7 +50,7 @@ export default async function CataloguePage() {
         {skus.map((sku) => (
           <Link
             key={sku.id}
-            href={`/dashboard/catalogue/${sku.id}`}
+            href={`/dashboard/catalogue/${sku.id}${contractQuery}`}
             className={`rounded-card border bg-panel p-5 hover:border-accent ${
               sku.active ? "border-line" : "border-line opacity-70"
             }`}

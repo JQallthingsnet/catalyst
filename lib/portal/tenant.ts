@@ -935,6 +935,7 @@ export async function deleteResellerOrganisation(
     db.prepare("DELETE FROM sim_bulk_jobs WHERE tenant_id = ?").bind(id),
     db.prepare("DELETE FROM alert_settings WHERE scope_id = ?").bind(id),
     db.prepare("DELETE FROM tenant_contract_documents WHERE tenant_id = ?").bind(id),
+    db.prepare("DELETE FROM tenant_api_keys WHERE tenant_id = ?").bind(id),
     db.prepare("DELETE FROM tenant_members WHERE tenant_id = ?").bind(id),
     db.prepare("DELETE FROM tenants WHERE id = ?").bind(id),
   ];

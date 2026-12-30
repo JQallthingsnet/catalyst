@@ -38,7 +38,7 @@ export function BindPlanToResellerForm({
     return (
       <p className="text-sm text-quiet">
         No unbound Reseller Plans left to add (already on this or another organisation). Use{" "}
-        <span className="text-ink">Create Reseller Plan</span> above for a new one.
+        <span className="text-ink">Create Reseller Plan</span> in this block for a new one.
       </p>
     );
   }

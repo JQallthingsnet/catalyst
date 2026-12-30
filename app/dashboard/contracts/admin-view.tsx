@@ -235,7 +235,7 @@ export function ContractResellerDetail({
         ← Contract
       </Link>
 
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+      <div className="mt-4">
         <div className="min-w-0 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-3xl font-semibold">{entry.tenantName}</h1>
@@ -250,26 +250,28 @@ export function ContractResellerDetail({
             <p className="mt-2 text-sm text-danger">Organisation deactivated — binding is locked.</p>
           ) : null}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Link href="/dashboard/catalogue" className={btnSecondary}>
-            Manage catalogue
-          </Link>
-          <Link href="/dashboard/plans/new?from=contract" className={btnPrimary}>
-            Create Reseller Plan
-          </Link>
-        </div>
       </div>
 
       <div className="mt-6 space-y-4">
         <ContractDocumentPanel tenantId={entry.tenantId} meta={documentMeta} canUpload />
 
         <section className="rounded-card border border-line bg-panel p-5">
-          <h2 className="text-sm font-semibold text-ink">2. Reseller Plans (1:1)</h2>
-          <p className="mt-1 text-xs text-quiet">
-            Each Reseller Plan binds to one organisation. Unit Price (AUD) is what ATN charges this
-            organisation per SIM on that plan (invoice). When two plans occur on the same Sydney day,
-            the higher unit price is billed.
-          </p>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm font-semibold text-ink">2. Reseller Plans (1:1)</h2>
+              <p className="mt-1 text-xs text-quiet">
+                Each Reseller Plan binds to one organisation. Unit Price (AUD) is what ATN charges this
+                organisation per SIM on that plan (invoice). When two plans occur on the same Sydney day,
+                the higher unit price is billed.
+              </p>
+            </div>
+            <Link
+              href={`/dashboard/plans/new?from=contract&org=${encodeURIComponent(entry.tenantId)}`}
+              className={`${btnPrimary} shrink-0`}
+            >
+              Create Reseller Plan
+            </Link>
+          </div>
 
           {entry.plans.length === 0 ? (
             <p className="mt-3 text-sm text-quiet">None bound yet.</p>
@@ -331,11 +333,21 @@ export function ContractResellerDetail({
         </section>
 
         <section className="rounded-card border border-line bg-panel p-5">
-          <h2 className="text-sm font-semibold text-ink">3. Catalogue (Order SIMs, 1:many)</h2>
-          <p className="mt-1 text-xs text-quiet">
-            Tick one or more catalogue products this organisation may order. Keep at least one while
-            rate plans remain on this contract.
-          </p>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm font-semibold text-ink">3. Catalogue (Order SIMs, 1:many)</h2>
+              <p className="mt-1 text-xs text-quiet">
+                Tick one or more catalogue products this organisation may order. Keep at least one while
+                rate plans remain on this contract.
+              </p>
+            </div>
+            <Link
+              href={`/dashboard/catalogue?from=contract&org=${encodeURIComponent(entry.tenantId)}`}
+              className={`${btnSecondary} shrink-0`}
+            >
+              Manage catalogue
+            </Link>
+          </div>
           {entry.tenantActive ? (
             <div className="mt-3">
               <ContractCataloguePicker

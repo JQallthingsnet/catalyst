@@ -4,7 +4,7 @@ import { useState } from "react";
 import { WizardActions, WizardFrame } from "@/components/portal/wizard";
 import type { SimSku } from "@/lib/portal/skus";
 
-export function SkuWizard({ sku }: { sku?: SimSku }) {
+export function SkuWizard({ sku, returnTo = "/dashboard/catalogue" }: { sku?: SimSku; returnTo?: string }) {
   const editing = Boolean(sku);
   const [step, setStep] = useState(0);
   const [name, setName] = useState(sku?.name ?? "");
@@ -36,7 +36,7 @@ export function SkuWizard({ sku }: { sku?: SimSku }) {
         setError(data.error ?? "Could not save catalogue item.");
         return;
       }
-      window.location.assign("/dashboard/catalogue");
+      window.location.assign(returnTo);
     } catch {
       setError("Could not save catalogue item.");
     } finally {

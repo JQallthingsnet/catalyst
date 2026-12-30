@@ -35,6 +35,20 @@ Every SIM can carry three plan records. They are different commercial relationsh
 5. Reseller admin **copies** a contracted ATN plan into a retail plan (name, data allowance, price) for operators to sell.
 6. Operator **assigns** a warehouse SIM to a customer and a retail plan. At that moment the SIM has no retail plan yet; it already has the ATN plan from step 3.
 
+After that setup, a reseller can keep using the Catalyst portal **or** call the partner API from their own website. A reseller admin creates keys under **Settings → Website API keys**. Send `Authorization: Bearer catk_…`. Keys are hashed at rest and scoped to that organisation.
+
+| Method | Path | Use |
+| --- | --- | --- |
+| GET | `/api/v1/me` | Organisation + key |
+| GET | `/api/v1/contract` | Contracted Reseller Plans + allowances |
+| GET | `/api/v1/catalogue` | Catalogue SKUs on contract |
+| GET/POST | `/api/v1/retail-plans` | List or create retail plans |
+| GET/POST | `/api/v1/customers` | List or create end customers |
+| GET | `/api/v1/sims` | Warehouse / assigned SIMs |
+| POST | `/api/v1/sims/assign` | Assign ICCIDs to a customer + retail plan |
+| POST | `/api/v1/sims/lifecycle` | Activate / deactivate (`action` or Jasper `status`) |
+| GET | `/api/v1/usage` | Cycle-to-date usage vs Reseller Plan allowance |
+
 **Assign matching**
 
 The retail plan must be a copy of the ATN plan already on that SIM. If the reseller is contracted for three ATN plans, they may copy all three into retail catalogues. A SIM sold into the warehouse on Plan 1 can only take a retail copy of Plan 1, not Plan 2 or Plan 3. Changing ATN plan after sale is not part of assign.

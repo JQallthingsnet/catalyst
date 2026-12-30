@@ -10,11 +10,19 @@ import { redirect } from "next/navigation";
 export default async function NewPlanPage({
   searchParams,
 }: {
-  searchParams?: { from?: string } | Promise<{ from?: string }>;
+  searchParams?: { from?: string; org?: string } | Promise<{ from?: string; org?: string }>;
 }) {
   const ctx = await requirePortal();
   const params = await Promise.resolve(searchParams ?? {});
-  const returnTo = params.from === "contract" ? "/dashboard/contracts" : "/dashboard/plans";
+  const orgId = params.org?.trim() ?? "";
+  const returnTo =
+    params.from === "contract"
+      ? orgId
+        ? `/dashboard/contracts/${encodeURIComponent(orgId)}`
+        : "/dashboard/contracts"
+      : "/dashboard/plans";
+  const returnLabel =
+    params.from === "contract" ? (orgId ? "Organisation contract" : "Contract") : "Plans";
 
   if (ctx.role === "super_admin") {
     if (!can(ctx.role, "platform.plan")) redirect("/dashboard");
@@ -22,7 +30,7 @@ export default async function NewPlanPage({
     return (
       <div>
         <Link href={returnTo} className="text-sm text-quiet hover:text-accent">
-          ← {params.from === "contract" ? "Contract" : "Plans"}
+          ← {returnLabel}
         </Link>
         <div className="mt-4">
           <PlatformPlanWizard resellers={resellers} returnTo={returnTo} />

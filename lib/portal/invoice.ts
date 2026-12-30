@@ -262,10 +262,10 @@ async function loadPlanPools(input: {
   {
     const allowanceRows = await db
       .prepare(
-        `SELECT modem_id, allowance_mb,
+        `SELECT a.modem_id, a.allowance_mb,
                 ${smsExpr} AS allowance_sms,
                 ${voiceExpr} AS allowance_voice_min
-         FROM modem_allowances`,
+         FROM modem_allowances a`,
       )
       .all<{
         modem_id: string;
