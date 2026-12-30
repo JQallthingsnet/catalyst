@@ -3,6 +3,7 @@ import { PoolsDashboard } from "@/components/portal/pools-dashboard";
 import { TenantDirectory } from "@/components/portal/tenant-directory";
 import { ccInventorySummary } from "@/lib/cc/devices";
 import { auditActionLabel, listAuditLogs } from "@/lib/portal/audit";
+import { btnPrimary } from "@/lib/portal/button-styles";
 import { requirePortal } from "@/lib/portal/guard";
 import { resolvePoolCustomerScope } from "@/lib/portal/pool-scope";
 import {
@@ -100,6 +101,24 @@ export default async function DashboardPage() {
         <p className="text-sm text-quiet">{ctx.tenantName}</p>
         <h1 className="mt-1 text-3xl font-semibold">Dashboard</h1>
       </div>
+
+      <article className="mt-6 rounded-card border border-line bg-panel p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 max-w-2xl">
+            <h2 className="font-semibold">
+              {ctx.role === "super_admin" ? "Super admin operation manual" : "Reseller onboarding runbook"}
+            </h2>
+            <p className="mt-1 text-sm text-quiet">
+              {ctx.role === "super_admin"
+                ? "Open the ATN operations guide after sign-in. Super admin can also open the reseller runbook from Help."
+                : "Follow the reseller runbook after sign-in: Contract, retail plans, SIMs, and go-live."}
+            </p>
+          </div>
+          <Link href="/dashboard/help" className={btnPrimary}>
+            Open Help
+          </Link>
+        </div>
+      </article>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {onPlatform ? (

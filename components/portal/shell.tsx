@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SignOutButton } from "@/components/dashboard/sign-out-button";
 import { PortalNav } from "@/components/portal/nav";
 import { TenantSwitcher } from "@/components/portal/tenant-switcher";
@@ -64,6 +65,12 @@ export function PortalShell({
             {ctx.isSuperAdmin ? <ViewAsSwitcher role={ctx.role} /> : null}
             <p className="hidden truncate text-sm text-quiet sm:block">{ctx.tenantName}</p>
             <p className="hidden truncate text-xs text-quiet lg:block">{ctx.email}</p>
+            <Link
+              href="/dashboard/help"
+              className="inline-flex h-10 shrink-0 items-center rounded-full border border-line px-3 text-sm text-ink hover:border-accent"
+            >
+              Help
+            </Link>
             <SignOutButton />
           </div>
         </header>

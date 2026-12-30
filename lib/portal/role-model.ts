@@ -81,6 +81,7 @@ const ROLE_NAV: Record<PortalRole, PortalNavGroup[]> = {
       label: "Overview",
       items: [
         { href: "/dashboard", label: "Dashboard" },
+        { href: "/dashboard/help", label: "Help" },
         { href: "/dashboard/pools", label: "Pools" },
         { href: "/dashboard/usage", label: "Usage" },
         { href: "/dashboard/alerts", label: "Alerts" },
@@ -123,6 +124,7 @@ const ROLE_NAV: Record<PortalRole, PortalNavGroup[]> = {
       label: "Overview",
       items: [
         { href: "/dashboard", label: "Dashboard" },
+        { href: "/dashboard/help", label: "Help" },
         { href: "/dashboard/pools", label: "Pools" },
         { href: "/dashboard/usage", label: "Usage" },
         { href: "/dashboard/alerts", label: "Alerts" },
@@ -163,6 +165,7 @@ const ROLE_NAV: Record<PortalRole, PortalNavGroup[]> = {
       label: "Overview",
       items: [
         { href: "/dashboard", label: "Dashboard" },
+        { href: "/dashboard/help", label: "Help" },
         { href: "/dashboard/sims", label: "SIMs" },
         { href: "/dashboard/customers", label: "Customers" },
       ],
